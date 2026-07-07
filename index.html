@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web音楽ツール 新規提案 30選</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: #0a0a0f;
+    color: #f2f2f5;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    padding: 48px 24px 32px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(0,255,136,0.12), transparent 60%);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  header h1 {
+    font-size: clamp(22px, 4vw, 34px);
+    letter-spacing: 0.02em;
+    background: linear-gradient(90deg, #00ff88, #00aaff, #ff00aa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  header p {
+    margin-top: 10px;
+    color: #a0a0ac;
+    font-size: 14px;
+  }
+  .meta {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #7d7d8c;
+  }
+  .meta span {
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  #filters {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 24px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    justify-content: center;
+  }
+  .chip {
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.04);
+    color: #e6e6ee;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .chip:hover { background: rgba(255,255,255,0.1); }
+  .chip.active {
+    background: #00ff88;
+    color: #05130c;
+    border-color: #00ff88;
+    font-weight: 600;
+  }
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0,255,136,0.4);
+  }
+  .card .num {
+    font-size: 11px;
+    color: #6d6d7a;
+    font-variant-numeric: tabular-nums;
+  }
+  .card h3 {
+    font-size: 16px;
+    color: #fff;
+  }
+  .card .cat {
+    align-self: flex-start;
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: #05130c;
+    font-weight: 700;
+  }
+  .card p {
+    font-size: 13px;
+    color: #c2c2cc;
+  }
+  .card .tech {
+    margin-top: auto;
+    font-size: 11px;
+    color: #8d8da0;
+    border-top: 1px dashed rgba(255,255,255,0.12);
+    padding-top: 8px;
+  }
+  .card .tech b { color: #b7b7c6; }
+
+  /* カテゴリカラー */
+  .cat-gesture   { background: #00ff88; }
+  .cat-sequence  { background: #00aaff; }
+  .cat-synth     { background: #aa00ff; }
+  .cat-visual    { background: #ff00aa; }
+  .cat-collab    { background: #ffee00; }
+  .cat-ai        { background: #ff5500; }
+  .cat-learn     { background: #00ffcc; }
+
+  footer {
+    text-align: center;
+    padding: 32px 24px 60px;
+    color: #6d6d7a;
+    font-size: 12px;
+  }
+  footer a { color: #00aaff; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎵 新規Webミュージックツール 提案 30選</h1>
+  <p>ブラウザだけで動く新しい音楽体験ツールのアイデア集(変更提案書)</p>
+  <div class="meta">
+    <span>件数: 30</span>
+    <span>カテゴリ: 7</span>
+    <span>ステータス: 提案 (未実装)</span>
+  </div>
+</header>
+
+<div id="filters">
+  <button class="chip active" data-cat="all">すべて</button>
+  <button class="chip" data-cat="gesture">🖐 ジェスチャー/カメラ</button>
+  <button class="chip" data-cat="sequence">🥁 シーケンサー</button>
+  <button class="chip" data-cat="synth">🎛 シンセ/音源</button>
+  <button class="chip" data-cat="visual">✨ ビジュアライザー</button>
+  <button class="chip" data-cat="collab">🤝 コラボ</button>
+  <button class="chip" data-cat="ai">🤖 AI支援</button>
+  <button class="chip" data-cat="learn">📚 学習/練習</button>
+</div>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  各カードは「提案」段階のアイデアです。実装の優先度・技術選定はREADME.mdを参照してください。
+</footer>
+
+<script>
+const CATS = {
+  gesture:  { label: '🖐 ジェスチャー/カメラ', cls: 'cat-gesture' },
+  sequence: { label: '🥁 シーケンサー',        cls: 'cat-sequence' },
+  synth:    { label: '🎛 シンセ/音源',         cls: 'cat-synth' },
+  visual:   { label: '✨ ビジュアライザー',     cls: 'cat-visual' },
+  collab:   { label: '🤝 コラボ',             cls: 'cat-collab' },
+  ai:       { label: '🤖 AI支援',             cls: 'cat-ai' },
+  learn:    { label: '📚 学習/練習',           cls: 'cat-learn' },
+};
+
+const IDEAS = [
+  // --- ジェスチャー/カメラ連動楽器 ---
+  { cat:'gesture', title:'Hand Theremin', desc:'両手の距離と高さでピッチ・音量を操作するテルミン風シンセ。hand-glitch-appの手認識をそのまま流用可能。', tech:'MediaPipe Hands, Web Audio API' },
+  { cat:'gesture', title:'Air Drum Kit', desc:'空間上に見えない仮想パッドを配置し、手が通過した瞬間にドラム音をトリガー。', tech:'MediaPipe Hands, Web Audio API' },
+  { cat:'gesture', title:'Palm Chord Pad', desc:'手のひらの開閉(グー/パー)でコード進行を切り替える和音演奏ツール。', tech:'MediaPipe Hands, Tone.js' },
+  { cat:'gesture', title:'Finger Piano', desc:'各指の曲げ角度をスケール上の音階にマッピングして演奏する空中ピアノ。', tech:'MediaPipe Hands, Web Audio API' },
+  { cat:'gesture', title:'Gesture Looper', desc:'ジェスチャー(スワイプ/握る/開く)でループの録音・再生・重ね録りを操作するルーパー。', tech:'MediaPipe Hands, Web Audio API (MediaRecorder)' },
+  { cat:'gesture', title:'Face Beat', desc:'まばたき・口の開閉など表情の変化を検出してビートやフィルインをトリガー。', tech:'MediaPipe Face Landmarker' },
+  { cat:'gesture', title:'Body Synth', desc:'全身のポーズ(腕の角度・重心移動)を複数パラメータにマッピングするフルボディ楽器。', tech:'MediaPipe Pose Landmarker, Web Audio API' },
+
+  // --- シーケンサー/ビートメイカー ---
+  { cat:'sequence', title:'Web Step Sequencer', desc:'定番のグリッド型ステップシーケンサー。パターン保存・BPM変更・スウィング対応。', tech:'Tone.js, LocalStorage' },
+  { cat:'sequence', title:'Euclidean Rhythm Generator', desc:'ユークリッドアルゴリズムでビートのステップ数と拍数から均等配置リズムを自動生成。', tech:'Web Audio API, Canvas' },
+  { cat:'sequence', title:'Generative Beat Loom', desc:'確率的アルゴリズムでビートパターンを自動生成し、気に入った結果を保存できるツール。', tech:'Tone.js' },
+  { cat:'sequence', title:'Polyrhythm Playground', desc:'異なる拍子(3拍子/5拍子/7拍子など)を同時に重ねて聴きながら円環図で視覚化。', tech:'Web Audio API, Canvas/SVG' },
+  { cat:'sequence', title:'Sample Chopper', desc:'音声ファイルの波形をドラッグでスライスし、各断片をパッドに自動割り当てするサンプラー。', tech:'Web Audio API (AudioBuffer), Canvas' },
+
+  // --- シンセ/音源 ---
+  { cat:'synth', title:'Modular Web Synth', desc:'オシレーター/フィルター/エンベロープをノードとして繋ぐビジュアルなモジュラーシンセ。', tech:'Web Audio API (AudioNode Graph), SVG' },
+  { cat:'synth', title:'Additive Wave Painter', desc:'倍音の強さを棒グラフのように描いて波形を作り、音として鳴らせるアディティブシンセ。', tech:'Web Audio API (PeriodicWave)' },
+  { cat:'synth', title:'Granular Cloud Synth', desc:'音の粒(グレイン)を雲のように操作するグラニュラーシンセシスの視覚的インターフェース。', tech:'Web Audio API, Canvas' },
+  { cat:'synth', title:'FM Synth Lab', desc:'FM合成のキャリア/モジュレーターの関係を直感的なUIで学びながら音作りできるツール。', tech:'Web Audio API' },
+  { cat:'synth', title:'Physical Modeling Strings', desc:'Karplus-Strongアルゴリズムで弦を弾いた音をシミュレートする物理モデリング音源。', tech:'Web Audio API (ScriptProcessor/AudioWorklet)' },
+
+  // --- ビジュアライザー/映像連動 ---
+  { cat:'visual', title:'Glitch Music Visualizer', desc:'hand-glitch-appのグリッチパネル表現を音声の周波数解析と連動させ、音楽に合わせてパネルが明滅・変形するビジュアライザー。', tech:'Web Audio API (AnalyserNode), Canvas' },
+  { cat:'visual', title:'Spectrum Panel Wall', desc:'周波数帯域ごとに専用パネルが割り当てられ、帯域のエネルギーに応じて色・サイズが変化する壁面ビジュアル。', tech:'Web Audio API (AnalyserNode), Canvas' },
+  { cat:'visual', title:'Waveform Sculpture', desc:'音声波形を3D風の彫刻として描画し、回転・拡大しながら鑑賞できるビジュアライザー。', tech:'Web Audio API, WebGL/Three.js' },
+  { cat:'visual', title:'Beat-Reactive Camera Filter', desc:'拍(オンビート)を検出してWebカメラ映像にリアルタイムでグリッチ/カラーシフトを適用。', tech:'Web Audio API, Canvas, getUserMedia' },
+
+  // --- コラボ/マルチプレイヤー ---
+  { cat:'collab', title:'Jam Room', desc:'WebRTCで複数人が同じ部屋に入り、それぞれの楽器パートをリアルタイムに重ねられるセッションルーム。', tech:'WebRTC, Web Audio API' },
+  { cat:'collab', title:'Async Loop Relay', desc:'各ユーザーが順番にループを聴いてから新しいパートを継ぎ足していく、非同期のリレー作曲ツール。', tech:'WebRTC/WebSocket, Web Audio API' },
+  { cat:'collab', title:'Crowd Chord', desc:'観客が各自のスマホから音を1つ選んで送信し、全員分を集約して1つの巨大な和音を鳴らすライブ演出ツール。', tech:'WebSocket, Web Audio API' },
+
+  // --- AI支援作曲 ---
+  { cat:'ai', title:'Melody Suggest AI', desc:'入力したコード進行に対してAIが複数のメロディ候補を提案し、その場で試聴・採用できるツール。', tech:'Web Audio API, LLM API連携' },
+  { cat:'ai', title:'Style Transfer Beat', desc:'既存のビートループのジャンル(例: ローファイ→トラップ)をAIで変換して提案するツール。', tech:'Web Audio API, 音声解析API連携' },
+  { cat:'ai', title:'Lyric-to-Chord Assistant', desc:'入力した歌詞の雰囲気(明るい/切ないなど)からAIがコード進行の候補を提案するツール。', tech:'LLM API連携, Tone.js' },
+
+  // --- 学習/練習ツール ---
+  { cat:'learn', title:'Ear Training Arcade', desc:'音程・和音・リズムの聞き分けをゲーム形式で鍛えるアーケード風トレーニングツール。', tech:'Web Audio API, LocalStorage(スコア保存)' },
+  { cat:'learn', title:'Rhythm Tap Trainer', desc:'メトロノームに合わせてタップし、ズレをミリ秒単位で採点するリズム練習ツール。', tech:'Web Audio API (高精度タイミング)' },
+  { cat:'learn', title:'Chord Progression Explorer', desc:'スケール上のダイアトニックコードの関係性をインタラクティブな図鑑形式で学べるツール。', tech:'Web Audio API, SVG' },
+];
+
+const grid = document.getElementById('grid');
+
+function render(filter) {
+  grid.innerHTML = '';
+  IDEAS.forEach((idea, i) => {
+    if (filter !== 'all' && idea.cat !== filter) return;
+    const c = CATS[idea.cat];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="num">#${String(i + 1).padStart(2, '0')}</div>
+      <span class="cat ${c.cls}">${c.label}</span>
+      <h3>${idea.title}</h3>
+      <p>${idea.desc}</p>
+      <div class="tech"><b>想定技術:</b> ${idea.tech}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    render(chip.dataset.cat);
+  });
+});
+
+render('all');
+</script>
+</body>
+</html>
